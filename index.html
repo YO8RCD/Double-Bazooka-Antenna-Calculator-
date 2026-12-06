@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator Antenă Double Bazooka – YO8RCD</title>
+  <style>
+    body {
+      background-color: #eef2f7;
+      margin: 0;
+      padding: 15px;
+    }
+    .bazooka-widget {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 680px;
+      margin: 20px auto;
+      background: #ffffff;
+      border: 1px solid #d1d9e6;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      color: #2c3e50;
+    }
+    .bazooka-header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: #ffffff;
+      padding: 16px 20px;
+      text-align: center;
+    }
+    .bazooka-header h3 {
+      margin: 0;
+      font-size: 1.25em;
+      letter-spacing: 0.5px;
+    }
+    .bazooka-header p {
+      margin: 5px 0 0;
+      font-size: 0.85em;
+      opacity: 0.9;
+    }
+    .bazooka-body {
+      padding: 20px;
+    }
+    .bazooka-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+    @media (max-width: 520px) {
+      .bazooka-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bazooka-field {
+      display: flex;
+      flex-direction: column;
+    }
+    .bazooka-field label {
+      font-size: 0.85em;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #34495e;
+    }
+    .bazooka-field select,
+    .bazooka-field input {
+      padding: 9px 11px;
+      border: 1px solid #bdc3c7;
+      border-radius: 6px;
+      font-size: 0.95em;
+      background: #f9fbfc;
+      color: #2c3e50;
+      transition: border-color 0.2s;
+    }
+    .bazooka-field select:focus,
+    .bazooka-field input:focus {
+      outline: none;
+      border-color: #2a5298;
+      background: #ffffff;
+    }
+    .bazooka-results {
+      background: #f4f7fb;
+      border: 1px solid #dce4f0;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+    .bazooka-results-title {
+      font-size: 0.9em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #1e3c72;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #dce4f0;
+      padding-bottom: 6px;
+    }
+    .bazooka-res-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .bazooka-res-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .bazooka-card {
+      background: #ffffff;
+      border-left: 4px solid #2a5298;
+      padding: 10px 12px;
+      border-radius: 5px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .bazooka-card.highlight {
+      border-left-color: #e67e22;
+    }
+    .bazooka-card-label {
+      font-size: 0.8em;
+      color: #7f8c8d;
+      display: block;
+    }
+    .bazooka-card-value {
+      font-size: 1.2em;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-top: 2px;
+      display: block;
+    }
+    .bazooka-card.highlight .bazooka-card-value {
+      color: #d35400;
+    }
+    .bazooka-diagram {
+      margin-top: 18px;
+      background: #ffffff;
+      border: 1px solid #e1e8ed;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .bazooka-diagram svg {
+      width: 100%;
+      height: auto;
+      max-height: 185px;
+    }
+    .bazooka-note {
+      font-size: 0.8em;
+      color: #5d6d7e;
+      margin-top: 12px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+<div class="bazooka-widget" id="bazookaCalc">
+  <div class="bazooka-header">
+    <h3>Calculator Antenă Double Bazooka</h3>
+    <p>Dimensionare rapidă (orientat pentru benzile HF 160m – 10m; aplicabil și pe frecvențe mai înalte)</p>
+    <p>by YO8RCD</p>
+  </div>
+
+  <div class="bazooka-body">
+    <div class="bazooka-grid">
+      <div class="bazooka-field">
+        <label for="bz-band">1. Selectează Banda HF:</label>
+        <select id="bz-band" onchange="updateFreqFromBand()">
+          <option value="1.850">160m (1.810 – 2.000 MHz)</option>
+          <option value="3.650">80m (3.500 – 3.800 MHz)</option>
+          <option value="5.355">60m (5.351 – 5.366 MHz)</option>
+          <option value="7.100" selected>40m (7.000 – 7.200 MHz)</option>
+          <option value="10.125">30m WARC (10.100 – 10.150 MHz)</option>
+          <option value="14.175">20m (14.000 – 14.350 MHz)</option>
+          <option value="18.118">17m WARC (18.068 – 18.168 MHz)</option>
+          <option value="21.225">15m (21.000 – 21.450 MHz)</option>
+          <option value="24.940">12m WARC (24.890 – 24.990 MHz)</option>
+          <option value="28.500">10m (28.000 – 29.700 MHz)</option>
+          <option value="custom">Frecvență personalizată...</option>
+        </select>
+      </div>
+
+      <div class="bazooka-field">
+        <label for="bz-freq">2. Frecvența centrală (MHz):</label>
+        <input id="bz-freq" max="500" min="1.5" oninput="onCustomFreq()" step="0.005" type="number" value="7.100">
+      </div>
+
+      <div class="bazooka-field">
+        <label for="bz-coax">3. Tip cablu coaxial (Stub):</label>
+        <select id="bz-coax" onchange="updateVfFromCoax()">
+          <option value="0.66" selected>RG-58 / RG-213 / RG-8 (PE plin - VF 0.66)</option>
+          <option value="0.78">RG-8X / Mini-8 (Foam - VF 0.78)</option>
+          <option value="0.80">RG-6 / H-155 / Belden 9913 (Foam - VF 0.80)</option>
+          <option value="0.82">LMR-240 / LMR-400 (Foam - VF 0.82)</option>
+          <option value="0.85">RG-6 Tri-Shield / Spumă gaz (VF 0.85)</option>
+          <option value="custom">Alt cablu (VF personalizat)...</option>
+        </select>
+      </div>
+
+      <div class="bazooka-field">
+        <label for="bz-vf">4. Factor de viteză (VF):</label>
+        <input id="bz-vf" max="0.99" min="0.50" oninput="onCustomVf()" step="0.01" type="number" value="0.66">
+      </div>
+    </div>
+
+    <div class="bazooka-results">
+      <div class="bazooka-results-title">Dimensiuni calculate pentru <span id="res-freq-label">7.100 MHz</span>:</div>
+      <div class="bazooka-res-grid">
+        <div class="bazooka-card">
+          <span class="bazooka-card-label">Lungime tronson coaxial (L1 / braț)</span>
+          <span class="bazooka-card-value" id="res-coax">6.97 m</span>
+        </div>
+        <div class="bazooka-card">
+          <span class="bazooka-card-label">Extensie sârmă capăt (L2 / braț)</span>
+          <span class="bazooka-card-value" id="res-wire">3.06 m</span>
+        </div>
+        <div class="bazooka-card">
+          <span class="bazooka-card-label">Lungime totală un braț (L1 + L2)</span>
+          <span class="bazooka-card-value" id="res-arm">10.04 m</span>
+        </div>
+        <div class="bazooka-card highlight">
+          <span class="bazooka-card-label">Lungime TOTALĂ antenă (cap la cap)</span>
+          <span class="bazooka-card-value" id="res-total">20.07 m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bazooka-diagram">
+      <svg viewBox="0 0 640 178" xmlns="http://www.w3.org/2000/svg">
+        <!-- Izolatori -->
+        <rect fill="#7f8c8d" height="20" rx="3" width="14" x="10" y="42" />
+        <rect fill="#7f8c8d" height="20" rx="3" width="14" x="616" y="42" />
+
+        <!-- Sârmă capete (L2) -->
+        <line stroke="#d35400" stroke-width="3" x1="24" x2="115" y1="52" y2="52" />
+        <line stroke="#d35400" stroke-width="3" x1="525" x2="616" y1="52" y2="52" />
+
+        <!-- Coaxial stânga și dreapta (L1) -->
+        <rect fill="#2c3e50" height="14" rx="2" width="190" x="115" y="45" />
+        <rect fill="#2c3e50" height="14" rx="2" width="190" x="335" y="45" />
+
+        <!-- Miez coaxial vizibil -->
+        <line stroke="#e74c3c" stroke-dasharray="4,2" stroke-width="2" x1="115" x2="525" y1="52" y2="52" />
+
+        <!-- Scurtcircuite capete coax -->
+        <circle cx="115" cy="52" fill="#e67e22" r="5" />
+        <circle cx="525" cy="52" fill="#e67e22" r="5" />
+
+        <!-- Punte centrală între conductoarele centrale -->
+        <path d="M 305 52 Q 320 35 335 52" fill="none" stroke="#e74c3c" stroke-width="2.5" />
+
+        <!-- Coborâre coaxială 50 ohm -->
+        <line stroke="#2c3e50" stroke-width="3" x1="305" x2="305" y1="59" y2="142" />
+        <line stroke="#2980b9" stroke-width="3" x1="335" x2="335" y1="59" y2="142" />
+        <rect fill="#34495e" height="42" rx="3" width="38" x="301" y="96" />
+        <text fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle" x="320" y="121">50 Ω</text>
+
+        <!-- Etichete dimensiuni -->
+        <text fill="#d35400" font-size="11" font-weight="bold" id="svg-l2-left" text-anchor="middle" x="70" y="34">L2: 3.06 m</text>
+        <text fill="#1e3c72" font-size="11" font-weight="bold" id="svg-l1-left" text-anchor="middle" x="210" y="34">Coax L1: 6.97 m</text>
+        <text fill="#1e3c72" font-size="11" font-weight="bold" id="svg-l1-right" text-anchor="middle" x="430" y="34">Coax L1: 6.97 m</text>
+        <text fill="#d35400" font-size="11" font-weight="bold" id="svg-l2-right" text-anchor="middle" x="570" y="34">L2: 3.06 m</text>
+
+        <!-- Explicații punctuale fără suprapuneri -->
+        <text fill="#c0392b" font-size="10" font-weight="bold" text-anchor="middle" x="320" y="20">Centralii uniți între ei</text>
+        <text fill="#555555" font-size="9" text-anchor="middle" x="115" y="88">Scurt (Tresă+Central)</text>
+        <text fill="#555555" font-size="9" text-anchor="middle" x="525" y="88">Scurt (Tresă+Central)</text>
+        <text fill="#2c3e50" font-size="9" text-anchor="end" x="296" y="73">Tresă alim. → Tresă stânga</text>
+        <text fill="#2980b9" font-size="9" text-anchor="start" x="344" y="73">Central alim. → Tresă dreapta</text>
+        <text fill="#7f8c8d" font-size="10.5" text-anchor="middle" x="320" y="164">Cablu de alimentare (coborâre)</text>
+      </svg>
+    </div>
+
+    <div class="bazooka-note">
+      <strong>Notă constructivă:</strong> Necesar total de cablu coaxial pentru antenă: <strong id="res-total-coax">13.94 m</strong> (2 × L1) + rezerva pentru lipituri/conexiuni. Acordajul fin al SWR-ului se face exclusiv prin scurtarea simetrică a capetelor de sârmă <strong>L2</strong> (se recomandă tăierea acestora cu 5–10% mai lungi inițial).
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateFreqFromBand() {
+    const bandSelect = document.getElementById('bz-band');
+    const freqInput = document.getElementById('bz-freq');
+    if (bandSelect.value !== 'custom') {
+      freqInput.value = parseFloat(bandSelect.value).toFixed(3);
+    }
+    calculateBazooka();
+  }
+
+  function onCustomFreq() {
+    document.getElementById('bz-band').value = 'custom';
+    calculateBazooka();
+  }
+
+  function updateVfFromCoax() {
+    const coaxSelect = document.getElementById('bz-coax');
+    const vfInput = document.getElementById('bz-vf');
+    if (coaxSelect.value !== 'custom') {
+      vfInput.value = parseFloat(coaxSelect.value).toFixed(2);
+    }
+    calculateBazooka();
+  }
+
+  function onCustomVf() {
+    document.getElementById('bz-coax').value = 'custom';
+    calculateBazooka();
+  }
+
+  function calculateBazooka() {
+    const freq = parseFloat(document.getElementById('bz-freq').value);
+    const vf = parseFloat(document.getElementById('bz-vf').value);
+
+    if (isNaN(freq) || freq <= 0 || isNaN(vf) || vf <= 0 || vf >= 1) {
+      return;
+    }
+
+    // Formule standard Double Bazooka:
+    // Lungime totală dipol = 142.5 / f(MHz)
+    // Lungime tronson coaxial (L1) = (75 / f(MHz)) * VF
+    // Lungime extensie sârmă (L2) = (L_total / 2) - L1
+
+    const lTotal = 142.5 / freq;
+    const lArm = lTotal / 2;
+    const lCoax = (75 / freq) * vf;
+    const lWire = Math.max(0, lArm - lCoax);
+    const totalCoaxNeeded = lCoax * 2;
+
+    document.getElementById('res-freq-label').textContent = freq.toFixed(3) + ' MHz';
+    document.getElementById('res-coax').textContent = lCoax.toFixed(2) + ' m';
+    document.getElementById('res-wire').textContent = lWire.toFixed(2) + ' m';
+    document.getElementById('res-arm').textContent = lArm.toFixed(2) + ' m';
+    document.getElementById('res-total').textContent = lTotal.toFixed(2) + ' m';
+    document.getElementById('res-total-coax').textContent = totalCoaxNeeded.toFixed(2) + ' m';
+
+    // Actualizare etichete SVG
+    document.getElementById('svg-l1-left').textContent = 'Coax L1: ' + lCoax.toFixed(2) + ' m';
+    document.getElementById('svg-l1-right').textContent = 'Coax L1: ' + lCoax.toFixed(2) + ' m';
+    document.getElementById('svg-l2-left').textContent = 'L2: ' + lWire.toFixed(2) + ' m';
+    document.getElementById('svg-l2-right').textContent = 'L2: ' + lWire.toFixed(2) + ' m';
+  }
+
+  // Inițializare la încărcare
+  window.addEventListener('DOMContentLoaded', calculateBazooka);
+</script>
+
+</body>
+</html>
