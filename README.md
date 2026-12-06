@@ -1,6 +1,11 @@
 # Calculator Antenă Double Bazooka
 
-Calculator web interactiv pentru dimensionarea antenei dipol **Double Bazooka**, realizat de **YO8RCD**. Aplicația este gândită în principal pentru benzile de unde scurte (**160m – 10m**), dar permite introducerea oricărei frecvențe personalizate (inclusiv valori mai mari, în VHF/UHF) și a factorului de viteză (**VF**) al cablului coaxial folosit.
+Calculator web interactiv pentru dimensionarea antenei dipol **Double Bazooka**, realizat de **YO8RCD**. Aplicația este orientată în principal către benzile de unde scurte (**160m – 10m**), dar permite introducerea oricărei frecvențe personalizate (inclusiv valori din VHF/UHF) și a factorului de viteză (**VF**) al cablului coaxial folosit.
+
+## Demo Live
+
+Poți accesa calculatorul direct în browser la adresa:
+* [https://yo8rcd.github.io/Double-Bazooka-Antenna-Calculator-/](https://yo8rcd.github.io/Double-Bazooka-Antenna-Calculator-/)
 
 ## Funcționalități
 
@@ -13,16 +18,15 @@ Calculator web interactiv pentru dimensionarea antenei dipol **Double Bazooka**,
   * Lungimea totală a antenei (cap la cap) și necesarul total de cablu coaxial (`2 × L1`)
 * **Schemă SVG dinamică:** actualizează automat cotele `L1` și `L2` în diagramă și evidențiază conexiunile de alimentare și scurtcircuitele de la capetele tronsoanelor coaxiale.
 
-## Cum folosești fișierul
-
-1. Descarcă sau copiază fișierul `index.html` din acest repository.
-2. Deschide `index.html` direct în orice browser web modern sau publică repository-ul prin **GitHub Pages** (`Settings` → `Pages` → alege ramura `main` și folderul `/ (root)`).
-
 ## Note constructive
 
 * Valorile afișate reprezintă un punct de plecare practic pentru construcție.
 * Este recomandat să lași capetele de sârmă `L2` cu aproximativ **5–10% mai lungi** inițial, iar acordajul final al SWR-ului să îl faci simetric, măsurând cu un analizor de antenă sau **NanoVNA**.
 * Pe frecvențe mai înalte (VHF/UHF), dimensiunile devin mici, iar toleranțele la lipituri, conectori și factorul real de viteză al cablului au un impact proporțional mai mare.
+
+## Licență
+
+Acest proiect este distribuit sub **Licența MIT** – vezi fișierul [LICENSE](LICENSE) pentru detalii.
 
 ## Autor
 
